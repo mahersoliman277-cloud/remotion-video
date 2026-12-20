@@ -1,25 +1,84 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  Sequence,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 
-export type Props = Record<string, never>;
+export type Props = {
+  title?: string;
+  subtitle?: string;
+  outro?: string;
+};
 
-export const MyComponent: React.FC<Props> = () => {
+const AnimatedLine: React.FC<{
+  text: string;
+  fontSize: number;
+  color?: string;
+  delay?: number;
+}> = ({ text, fontSize, color = "#f8fafc", delay = 0 }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 30], [0, 1], {
+  const { fps } = useVideoConfig();
+
+  const progress = spring({
+    frame: frame - delay,
+    fps,
+    config: { damping: 16, stiffness: 120 },
+  });
+
+  const translateY = interpolate(progress, [0, 1], [36, 0]);
+  const opacity = interpolate(frame - delay, [0, 12], [0, 1], {
+    extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   return (
-    <AbsoluteFill
+    <div
       style={{
-        backgroundColor: "#0f172a",
-        justifyContent: "center",
-        alignItems: "center",
+        color,
+        fontSize,
+        fontWeight: 700,
+        opacity,
+        transform: `translateY(${translateY}px)`,
+        textAlign: "center",
+        padding: "0 48px",
+        lineHeight: 1.3,
       }}
     >
-      <h1 style={{ color: "white", fontSize: 72, opacity }}>
-        Hello from Termux!
-      </h1>
+      {text}
+    </div>
+  );
+};
+
+export const MyComponent: React.FC<Props> = ({
+  title = "Remotion + Termux",
+  subtitle = "نصوص متحركة عبر GitHub Actions",
+  outro = "جاهز للمونتاج التالي",
+}) => {
+  return (
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(135deg, #090d16 0%, #172554 100%)",
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+      }}
+    >
+      <Sequence from={0} durationInFrames={90}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 18 }}>
+          <AnimatedLine text={title} fontSize={84} color="#38bdf8" />
+          <AnimatedLine text={subtitle} fontSize={42} color="#e2e8f0" delay={12} />
+        </AbsoluteFill>
+      </Sequence>
+
+      <Sequence from={90} durationInFrames={90}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+          <AnimatedLine text={outro} fontSize={72} color="#f8fafc" />
+        </AbsoluteFill>
+      </Sequence>
     </AbsoluteFill>
   );
 };

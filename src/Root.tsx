@@ -8,10 +8,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition<Props>
         id="MyComp"
         component={MyComponent}
-        durationInFrames={60}
+        durationInFrames={180}
         fps={30}
         width={1280}
         height={720}
+        defaultProps={{
+          title: "Remotion + Termux",
+          subtitle: "نصوص متحركة عبر GitHub Actions",
+          outro: "جاهز للمونتاج التالي",
+        }}
       />
     </>
   );
