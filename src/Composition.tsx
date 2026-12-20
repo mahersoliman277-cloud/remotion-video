@@ -55,8 +55,8 @@ const AnimatedLine: React.FC<{
 
 export const MyComponent: React.FC<Props> = ({
   title = "Remotion + Termux",
-  subtitle = "نصوص متحركة عبر GitHub Actions",
-  outro = "جاهز للمونتاج التالي",
+  subtitle = "فيديو دقيقة كاملة عبر GitHub Actions",
+  outro = "نهاية الدقيقة الأولى",
 }) => {
   return (
     <AbsoluteFill
@@ -67,14 +67,20 @@ export const MyComponent: React.FC<Props> = ({
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
-      <Sequence from={0} durationInFrames={90}>
+      <Sequence from={0} durationInFrames={600}>
         <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 18 }}>
           <AnimatedLine text={title} fontSize={84} color="#38bdf8" />
           <AnimatedLine text={subtitle} fontSize={42} color="#e2e8f0" delay={12} />
         </AbsoluteFill>
       </Sequence>
 
-      <Sequence from={90} durationInFrames={90}>
+      <Sequence from={600} durationInFrames={600}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+          <AnimatedLine text="الجزء الثاني — 20 إلى 40 ثانية" fontSize={60} color="#93c5fd" />
+        </AbsoluteFill>
+      </Sequence>
+
+      <Sequence from={1200} durationInFrames={600}>
         <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
           <AnimatedLine text={outro} fontSize={72} color="#f8fafc" />
         </AbsoluteFill>
