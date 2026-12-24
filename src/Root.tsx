@@ -13,9 +13,7 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
         defaultProps={{
-          title: "Remotion + Termux",
-          subtitle: "فيديو دقيقة كاملة عبر GitHub Actions",
-          outro: "نهاية الدقيقة الأولى",
+          brandTitle: "قصة جوجل في دقيقة",
         }}
       />
     </>
