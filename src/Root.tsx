@@ -8,12 +8,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition<Props>
         id="MyComp"
         component={MyComponent}
-        durationInFrames={1800}
+        durationInFrames={3600}
         fps={30}
         width={1280}
         height={720}
         defaultProps={{
-          brandTitle: "قصة جوجل في دقيقة",
+          brandTitle: "قصة جوجل — إيقاع ورسوم",
         }}
       />
     </>
