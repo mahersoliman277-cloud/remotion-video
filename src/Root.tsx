@@ -13,7 +13,7 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
         defaultProps={{
-          brandTitle: "قصة جوجل — إيقاع ورسوم",
+          brandTitle: "GOOGLE // CUT",
         }}
       />
     </>

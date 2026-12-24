@@ -14,165 +14,231 @@ export type Props = {
   brandTitle?: string;
 };
 
-type IconKind =
-  | "search"
-  | "links"
-  | "garage"
-  | "mail"
-  | "map"
-  | "video"
-  | "phone"
-  | "grid"
-  | "ai";
-
-type Item =
+type Cut =
   | {
-      kind: "scene";
+      kind: "graph";
       year: string;
-      headline: string;
-      detail: string;
+      title: string;
+      caption: string;
       accent: string;
-      icon: IconKind;
+      durationInFrames: number;
+    }
+  | {
+      kind: "search";
+      year: string;
+      query: string;
+      note: string;
+      accent: string;
+      durationInFrames: number;
+    }
+  | {
+      kind: "stat";
+      big: string;
+      year: string;
+      title: string;
+      accent: string;
+      durationInFrames: number;
+    }
+  | {
+      kind: "split";
+      leftLabel: string;
+      rightLabel: string;
+      year: string;
+      accent: string;
       durationInFrames: number;
     }
   | {
       kind: "flash";
       tag: string;
-      accent: string;
+      sfx: "click" | "sub";
+      bg: string;
+      fg: string;
       durationInFrames: number;
     };
 
-const TIMELINE: Item[] = [
-  { kind: "scene", year: "1995", headline: "لقاء في ستانفورد", detail: "لاري بيج وسيرجي برين يبدآن التفكير في تنظيم الويب", accent: "#38bdf8", icon: "links", durationInFrames: 210 },
-  { kind: "flash", tag: "POP", accent: "#38bdf8", durationInFrames: 24 },
-  { kind: "scene", year: "1996–1997", headline: "ترتيب الروابط بذكاء", detail: "قياس قيمة الصفحة حسب من يربط بها، ثم ولادة اسم Google", accent: "#60a5fa", icon: "search", durationInFrames: 210 },
-  { kind: "flash", tag: "1998", accent: "#34d399", durationInFrames: 24 },
-  { kind: "scene", year: "1998", headline: "البداية من مرآب صغير", detail: "تأسيس الشركة وتجارب سريعة تغيّر شكل محركات البحث", accent: "#34d399", icon: "garage", durationInFrames: 210 },
-  { kind: "scene", year: "2000", headline: "بساطة الصفحة الرئيسية", detail: "شريط بحث واحد وسرعة فورية وسط زحام البوابات القديمة", accent: "#fbbf24", icon: "search", durationInFrames: 195 },
-  { kind: "flash", tag: "MAIL", accent: "#f87171", durationInFrames: 24 },
-  { kind: "scene", year: "2004", headline: "Gmail والبورصة", detail: "قفزة في البريد الإلكتروني والطرح العام كشركة عملاقة", accent: "#f87171", icon: "mail", durationInFrames: 210 },
-  { kind: "scene", year: "2005", headline: "خرائط العالم الرقمية", detail: "Google Maps تحوّل الملاحة واستكشاف المدن إلى تجربة لحظية", accent: "#a78bfa", icon: "map", durationInFrames: 195 },
-  { kind: "flash", tag: "PLAY", accent: "#c084fc", durationInFrames: 24 },
-  { kind: "scene", year: "2006", headline: "الاستحواذ على YouTube", detail: "الفيديو يصبح لغة أساسية للتعلم والترفيه وصناعة المحتوى", accent: "#c084fc", icon: "video", durationInFrames: 225 },
-  { kind: "scene", year: "2008", headline: "أندرويد وكروم", detail: "نقل الويب إلى الهواتف الذكية ومتصفح سريع يفتح آفاقاً جديدة", accent: "#4ade80", icon: "phone", durationInFrames: 225 },
-  { kind: "flash", tag: "ABC", accent: "#38bdf8", durationInFrames: 24 },
-  { kind: "scene", year: "2015", headline: "إعادة الهيكلة", detail: "تأسيس Alphabet لفصل البحث الأساسي عن المشاريع بعيدة المدى", accent: "#38bdf8", icon: "grid", durationInFrames: 240 },
-  { kind: "scene", year: "2016–2019", headline: "الذكاء الحسابي العميق", detail: "تطور الترجمة وفهم اللغة والنماذج الذكية في الخلفية", accent: "#60a5fa", icon: "links", durationInFrames: 210 },
-  { kind: "flash", tag: "AI", accent: "#22d3ee", durationInFrames: 24 },
-  { kind: "scene", year: "2020s–اليوم", headline: "بنية تحتية للمعلومة", detail: "من فكرة طالبين إلى منظومة عالمية تخدم المليارات يومياً", accent: "#facc15", icon: "ai", durationInFrames: 336 },
+const CUTS: Cut[] = [
+  { kind: "flash", tag: "1995", sfx: "sub", bg: "#f8fafc", fg: "#090d16", durationInFrames: 18 },
+  { kind: "graph", year: "1995–1996", title: "شبكة BackRub", caption: "ترتيب الروابط حسب ثقة الصفحات لا الكلمات فقط", accent: "#38bdf8", durationInFrames: 270 },
+  { kind: "flash", tag: "CUT", sfx: "click", bg: "#38bdf8", fg: "#090d16", durationInFrames: 14 },
+  { kind: "search", year: "1998", title: "", query: "google.com — garage startup", note: "لاري بيج وسيرجي برين يبدآن من مرآب صغير", accent: "#34d399", durationInFrames: 270 } as any,
+  { kind: "stat", big: "01", year: "2000", title: "شريط واحد كسر بوابات الإنترنت المزدحمة", accent: "#fbbf24", durationInFrames: 240 },
+  { kind: "flash", tag: "1GB", sfx: "click", bg: "#f87171", fg: "#090d16", durationInFrames: 16 },
+  { kind: "search", year: "2004", query: "Gmail + IPO", note: "سعة غير مسبوقة ودخول جوجل للبورصة", accent: "#f87171", durationInFrames: 260 },
+  { kind: "flash", tag: "MAPS", sfx: "click", bg: "#a78bfa", fg: "#090d16", durationInFrames: 15 },
+  { kind: "stat", big: "2005", year: "MAPS", title: "تحويل الخرائط إلى ملاحة لحظية", accent: "#a78bfa", durationInFrames: 220 },
+  { kind: "flash", tag: "PLAY", sfx: "sub", bg: "#ef4444", fg: "#ffffff", durationInFrames: 20 },
+  { kind: "split", year: "2006", leftLabel: "YouTube", rightLabel: "VIDEO ERA", accent: "#ef4444", durationInFrames: 270 },
+  { kind: "stat", big: "2008", year: "ANDROID & CHROME", title: "الهواتف والمتصفح يفتحان الباب للجميع", accent: "#4ade80", durationInFrames: 280 },
+  { kind: "flash", tag: "ABC", sfx: "sub", bg: "#38bdf8", fg: "#090d16", durationInFrames: 18 },
+  { kind: "split", year: "2015", leftLabel: "GOOGLE", rightLabel: "ALPHABET", accent: "#38bdf8", durationInFrames: 260 },
+  { kind: "graph", year: "2016–2019", title: "طبقات الفهم العميق", caption: "ترجمة فورية وفهم للسياق خلف الكواليس", accent: "#c084fc", durationInFrames: 260 },
+  { kind: "flash", tag: "AI", sfx: "sub", bg: "#22d3ee", fg: "#090d16", durationInFrames: 20 },
+  { kind: "stat", big: "NOW", year: "2020s+", title: "من تجربة طالبين إلى بنية تحتية عالمية", accent: "#facc15", durationInFrames: 422 },
 ];
 
-const VisualBadge: React.FC<{ icon: IconKind; accent: string }> = ({ icon, accent }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 11, stiffness: 190 } });
-  const pulse = 1 + Math.sin(frame / 10) * 0.04;
+const GridBg: React.FC<{ shift: number }> = ({ shift }) => (
+  <AbsoluteFill
+    style={{
+      backgroundColor: "#070b14",
+      backgroundImage:
+        "linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)",
+      backgroundSize: "64px 64px",
+      backgroundPosition: `${shift}px ${shift * 0.5}px`,
+    }}
+  />
+);
 
-  const strokeProps = {
-    stroke: accent,
-    strokeWidth: 7,
-    fill: "none",
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-
-  const renderSvg = () => {
-    switch (icon) {
-      case "search":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><circle cx="52" cy="52" r="28" {...strokeProps} /><line x1="74" y1="74" x2="100" y2="100" {...strokeProps} /></svg>;
-      case "links":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><circle cx="30" cy="60" r="14" {...strokeProps} /><circle cx="90" cy="30" r="14" {...strokeProps} /><circle cx="90" cy="90" r="14" {...strokeProps} /><line x1="43" y1="53" x2="77" y2="37" {...strokeProps} /><line x1="43" y1="67" x2="77" y2="83" {...strokeProps} /></svg>;
-      case "garage":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><path d="M16 58 L60 22 L104 58" {...strokeProps} /><rect x="28" y="58" width="64" height="42" {...strokeProps} /><line x1="28" y1="76" x2="92" y2="76" {...strokeProps} /></svg>;
-      case "mail":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><rect x="18" y="28" width="84" height="64" rx="10" {...strokeProps} /><path d="M22 34 L60 66 L98 34" {...strokeProps} /></svg>;
-      case "map":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><path d="M60 18 C38 18 24 34 24 54 C24 80 60 104 60 104 C60 104 96 80 96 54 C96 34 82 18 60 18 Z" {...strokeProps} /><circle cx="60" cy="54" r="12" {...strokeProps} /></svg>;
-      case "video":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><rect x="18" y="24" width="84" height="72" rx="18" {...strokeProps} /><polygon points="48,38 82,60 48,82" fill={accent} /></svg>;
-      case "phone":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><rect x="34" y="16" width="52" height="88" rx="12" {...strokeProps} /><circle cx="60" cy="88" r="5" fill={accent} /></svg>;
-      case "grid":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><rect x="22" y="22" width="32" height="32" rx="6" {...strokeProps} /><rect x="66" y="22" width="32" height="32" rx="6" {...strokeProps} /><rect x="22" y="66" width="32" height="32" rx="6" {...strokeProps} /><rect x="66" y="66" width="32" height="32" rx="6" {...strokeProps} /></svg>;
-      case "ai":
-        return <svg viewBox="0 0 120 120" width="120" height="120"><polygon points="60,16 72,48 104,60 72,72 60,104 48,72 16,60 48,48" {...strokeProps} /></svg>;
-    }
-  };
-
-  return (
-    <div style={{ width: 210, height: 210, borderRadius: 36, backgroundColor: "rgba(15, 23, 42, 0.85)", border: `2px solid ${accent}55`, display: "flex", justifyContent: "center", alignItems: "center", transform: `scale(${pop * pulse})`, flexShrink: 0 }}>
-      {renderSvg()}
-    </div>
-  );
-};
-
-const SceneView: React.FC<{ scene: Extract<Item, { kind: "scene" }>; sceneNumber: number }> = ({ scene, sceneNumber }) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 14, stiffness: 170 } });
-  const fadeOut = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const yOffset = interpolate(enter, [0, 1], [36, 0]);
-
-  return (
-    <AbsoluteFill dir="rtl" style={{ opacity: fadeOut, flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: "0 88px", gap: 44 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 20, flex: 1 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ backgroundColor: scene.accent, color: "#090d16", fontWeight: 900, fontSize: 32, padding: "6px 22px", borderRadius: 999, transform: `translateY(${yOffset}px)` }}>{scene.year}</div>
-          <div style={{ color: "#94a3b8", fontSize: 24, fontWeight: 700 }}>مشهد {String(sceneNumber).padStart(2, "0")}</div>
-        </div>
-        <div style={{ color: "#f8fafc", fontSize: 70, fontWeight: 800, lineHeight: 1.15, transform: `translateY(${yOffset}px)` }}>{scene.headline}</div>
-        <div style={{ color: "#cbd5e1", fontSize: 36, fontWeight: 500, lineHeight: 1.45, opacity: interpolate(frame, [5, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{scene.detail}</div>
-      </div>
-      <VisualBadge icon={scene.icon} accent={scene.accent} />
-    </AbsoluteFill>
-  );
-};
-
-const FlashView: React.FC<{ flash: Extract<Item, { kind: "flash" }> }> = ({ flash }) => {
+const GraphCut: React.FC<{ cut: Extract<Cut, { kind: "graph" }> }> = ({ cut }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const scale = interpolate(frame, [0, durationInFrames], [1.22, 0.94], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const zoom = interpolate(frame, [0, durationInFrames], [1, 1.09]);
+  const dash = interpolate(frame, [0, 45], [420, 0], { extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: flash.accent, justifyContent: "center", alignItems: "center" }}>
-      <div style={{ color: "#090d16", fontSize: 112, fontWeight: 900, letterSpacing: 3, transform: `scale(${scale})` }}>{flash.tag}</div>
+    <AbsoluteFill dir="rtl" style={{ transform: `scale(${zoom})`, padding: "76px 96px", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span style={{ color: cut.accent, fontSize: 30, fontWeight: 900 }}>{cut.year}</span>
+        <span style={{ color: "#64748b", fontSize: 22, fontWeight: 700 }}>NODE GRAPH</span>
+      </div>
+
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40 }}>
+        <div style={{ maxWidth: 680 }}>
+          <div style={{ color: "#f8fafc", fontSize: 78, fontWeight: 900, lineHeight: 1.08 }}>{cut.title}</div>
+          <div style={{ color: "#cbd5e1", fontSize: 34, marginTop: 18, lineHeight: 1.4 }}>{cut.caption}</div>
+        </div>
+        <svg viewBox="0 0 320 220" width="340" height="240">
+          <line x1="60" y1="110" x2="170" y2="55" stroke={cut.accent} strokeWidth="5" strokeDasharray="420" strokeDashoffset={dash} />
+          <line x1="60" y1="110" x2="170" y2="165" stroke="#94a3b8" strokeWidth="4" strokeDasharray="420" strokeDashoffset={dash} />
+          <line x1="170" y1="55" x2="270" y2="110" stroke={cut.accent} strokeWidth="5" strokeDasharray="420" strokeDashoffset={dash} />
+          <line x1="170" y1="165" x2="270" y2="110" stroke={cut.accent} strokeWidth="5" strokeDasharray="420" strokeDashoffset={dash} />
+          <circle cx="60" cy="110" r="22" fill="#0f172a" stroke="#f8fafc" strokeWidth="5" />
+          <circle cx="170" cy="55" r="18" fill="#0f172a" stroke={cut.accent} strokeWidth="5" />
+          <circle cx="170" cy="165" r="18" fill="#0f172a" stroke={cut.accent} strokeWidth="5" />
+          <circle cx="270" cy="110" r="28" fill={cut.accent} />
+        </svg>
+      </div>
+      <div style={{ height: 2, backgroundColor: "rgba(148,163,184,0.2)" }} />
     </AbsoluteFill>
   );
 };
 
-export const MyComponent: React.FC<Props> = ({ brandTitle = "قصة جوجل — إيقاع ورسوم" }) => {
+const SearchCut: React.FC<{ cut: Extract<Cut, { kind: "search" }> }> = ({ cut }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const typedChars = Math.min(cut.query.length, Math.floor(frame / 2.2));
+  const typed = cut.query.slice(0, typedChars);
+  const lift = interpolate(frame, [0, 24], [50, 0], { extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill dir="rtl" style={{ justifyContent: "center", alignItems: "center", padding: "0 90px" }}>
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1020,
+          backgroundColor: "rgba(15, 23, 42, 0.92)",
+          border: `2px solid ${cut.accent}88`,
+          borderRadius: 28,
+          padding: "46px 52px",
+          transform: `translateY(${lift}px)`,
+          boxShadow: `0 24px 80px ${cut.accent}22`,
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 24 }}>
+          <span style={{ backgroundColor: cut.accent, color: "#090d16", fontWeight: 900, fontSize: 26, padding: "4px 18px", borderRadius: 999 }}>{cut.year}</span>
+          <span style={{ color: "#94a3b8", fontSize: 22 }}>QUERY</span>
+        </div>
+        <div style={{ color: "#f8fafc", fontSize: 58, fontWeight: 800, fontFamily: "monospace", direction: "ltr", textAlign: "left" }}>
+          {typed}
+          <span style={{ color: cut.accent, opacity: frame % 16 < 8 ? 1 : 0 }}>|</span>
+        </div>
+        <div style={{ color: "#cbd5e1", fontSize: 34, marginTop: 28 }}>{cut.note}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const StatCut: React.FC<{ cut: Extract<Cut, { kind: "stat" }> }> = ({ cut }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame, fps, config: { damping: 12, stiffness: 180 } });
+  const panX = interpolate(frame, [0, 180], [24, -24], { extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill dir="rtl" style={{ justifyContent: "center", padding: "0 88px", transform: `translateX(${panX}px)` }}>
+      <div style={{ color: cut.accent, fontSize: 26, fontWeight: 800, letterSpacing: 2 }}>{cut.year}</div>
+      <div style={{ color: "#f8fafc", fontSize: 210, fontWeight: 900, lineHeight: 0.92, transform: `scale(${0.7 + s * 0.3})` }}>{cut.big}</div>
+      <div style={{ color: "#e2e8f0", fontSize: 48, fontWeight: 700, marginTop: 18, maxWidth: 980 }}>{cut.title}</div>
+    </AbsoluteFill>
+  );
+};
+
+const SplitCut: React.FC<{ cut: Extract<Cut, { kind: "split" }> }> = ({ cut }) => {
+  const frame = useCurrentFrame();
+  const slide = interpolate(frame, [0, 18], [160, 0], { extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill style={{ flexDirection: "row" }}>
+      <div style={{ flex: 1, backgroundColor: "#0f172a", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", transform: `translateX(${-slide}px)` }}>
+        <span style={{ color: "#94a3b8", fontSize: 24, fontWeight: 800 }}>{cut.year}</span>
+        <span style={{ color: "#f8fafc", fontSize: 82, fontWeight: 900 }}>{cut.leftLabel}</span>
+      </div>
+      <div style={{ flex: 1, backgroundColor: cut.accent, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", transform: `translateX(${slide}px)` }}>
+        <span style={{ color: "#090d16", fontSize: 24, fontWeight: 900 }}>SHIFT</span>
+        <span style={{ color: "#090d16", fontSize: 82, fontWeight: 900 }}>{cut.rightLabel}</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const FlashCut: React.FC<{ cut: Extract<Cut, { kind: "flash" }> }> = ({ cut }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const sc = interpolate(frame, [0, durationInFrames], [1.3, 0.92]);
+  return (
+    <AbsoluteFill style={{ backgroundColor: cut.bg, justifyContent: "center", alignItems: "center" }}>
+      <div style={{ color: cut.fg, fontSize: 132, fontWeight: 900, transform: `scale(${sc})` }}>{cut.tag}</div>
+    </AbsoluteFill>
+  );
+};
+
+export const MyComponent: React.FC<Props> = ({ brandTitle = "GOOGLE // CUT" }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
   let cursor = 0;
-  let sceneCounter = 0;
-  const seconds = (frame / fps).toFixed(1);
   const progress = Math.min(1, Math.max(0, frame / durationInFrames));
 
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 20% 20%, #1e293b 0%, #090d16 72%)", fontFamily: "'Noto Sans Arabic', system-ui, -apple-system, sans-serif" }}>
-      <div dir="rtl" style={{ position: "absolute", top: 32, right: 88, color: "#64748b", fontSize: 24, fontWeight: 700, zIndex: 10 }}>{brandTitle}</div>
-      <div style={{ position: "absolute", top: 32, left: 88, color: "#64748b", fontSize: 24, fontWeight: 700, zIndex: 10 }}>{seconds}s</div>
+    <AbsoluteFill style={{ fontFamily: "'Noto Sans Arabic', system-ui, sans-serif" }}>
+      <GridBg shift={-(frame * 0.45) % 64} />
 
-      {TIMELINE.map((item, idx) => {
+      <div style={{ position: "absolute", top: 26, right: 44, color: "rgba(248,250,252,0.45)", fontSize: 20, fontWeight: 800, zIndex: 20 }}>
+        {brandTitle}
+      </div>
+
+      {CUTS.map((cut, i) => {
         const from = cursor;
-        cursor += item.durationInFrames;
-        if (item.kind === "flash") {
+        cursor += cut.durationInFrames;
+
+        if (cut.kind === "flash") {
           return (
-            <Sequence key={`flash-${idx}`} from={from} durationInFrames={item.durationInFrames}>
-              <Audio src={staticFile("sfx/beat.wav")} volume={0.6} />
-              <FlashView flash={item} />
+            <Sequence key={i} from={from} durationInFrames={cut.durationInFrames}>
+              <Audio src={staticFile(`sfx/${cut.sfx}.wav`)} volume={0.75} />
+              <FlashCut cut={cut} />
             </Sequence>
           );
         }
-        sceneCounter += 1;
+
         return (
-          <Sequence key={`scene-${sceneCounter}`} from={from} durationInFrames={item.durationInFrames}>
-            <SceneView scene={item} sceneNumber={sceneCounter} />
+          <Sequence key={i} from={from} durationInFrames={cut.durationInFrames}>
+            <Audio src={staticFile("sfx/whoosh.wav")} volume={0.45} />
+            {cut.kind === "graph" && <GraphCut cut={cut} />}
+            {cut.kind === "search" && <SearchCut cut={cut} />}
+            {cut.kind === "stat" && <StatCut cut={cut} />}
+            {cut.kind === "split" && <SplitCut cut={cut} />}
           </Sequence>
         );
       })}
 
-      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 8, backgroundColor: "rgba(148, 163, 184, 0.2)", zIndex: 10 }}>
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 7, backgroundColor: "rgba(148,163,184,0.2)", zIndex: 20 }}>
         <div style={{ width: `${progress * 100}%`, height: "100%", backgroundColor: "#38bdf8" }} />
       </div>
     </AbsoluteFill>
